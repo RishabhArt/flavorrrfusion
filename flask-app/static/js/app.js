@@ -635,7 +635,20 @@ function browseRecipes() {
         return response.json();
     })
     .then(function(recipes) {
-        console.log('Loaded recipes:', recipes.length);
+        console.log('Loaded recipes:', recipes);
+        
+        // Check if recipes is actually an array
+        if (!Array.isArray(recipes)) {
+            console.error('API did not return an array:', recipes);
+            document.getElementById('browse-container').innerHTML = `
+                <div class="error-message col-span-full text-center">
+                    <h3 class="text-xl font-semibold mb-2">Error loading recipes</h3>
+                    <p class="text-[#648273]">Invalid data format received from server.</p>
+                </div>
+            `;
+            document.getElementById('browse-loading').style.display = 'none';
+            return;
+        }
         
         // Filter by cuisine
         let filteredRecipes = recipes;
@@ -785,6 +798,19 @@ function loadRecommendedRecipes() {
     fetch('/api/recipes')
     .then(function(res) { return res.json(); })
     .then(function(recipes) {
+        // Check if recipes is actually an array
+        if (!Array.isArray(recipes)) {
+            console.error('API did not return an array:', recipes);
+            container.innerHTML = `
+                <div class="error-message col-span-full text-center">
+                    <h3 class="text-xl font-semibold mb-2">Error loading recipes</h3>
+                    <p class="text-[#648273]">Invalid data format received from server.</p>
+                </div>
+            `;
+            loading.style.display = 'none';
+            return;
+        }
+        
         // Sort recipes by rating in descending order, then by rating count
         const topRatedRecipes = recipes.sort(function(a, b) {
             // First sort by rating (descending)

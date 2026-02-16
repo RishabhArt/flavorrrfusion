@@ -6,36 +6,9 @@
     <title>Smart Recipe Generator</title>
     <meta name="description" content="Find recipes based on ingredients you already have. Smart matching with dietary filters and nutritional info.">
     <link rel="stylesheet" href="/static/css/style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        primary: "#f59e0b",
-                        background: "#ffffff",
-                        surface: "#f8fafc",
-                        text: "#1f2937",
-                        "text-light": "#6b7280",
-                        border: "#e5e7eb",
-                        "primary-light": "#f97316",
-                        "green-primary": "#2d6a4f",
-                        "green-light": "#648273",
-                        "border-light": "#ebefed",
-                        "dark-text": "#121714",
-                    },
-                    fontFamily: {
-                        display: ["Inter", "sans-serif"]
-                    },
-                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "full": "1rem"},
-                },
-            },
-        }
-    </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -240,7 +213,7 @@
         <section id="recommended-section" class="recommended-section max-w-7xl mx-auto px-6 lg:px-20 mb-20">
             <!-- Section Header -->
             <div class="flex items-center justify-between mb-8">
-                <h3 class="text-2xl font-bold">Browse All Recipes</h3>
+                <h3 class="text-2xl font-bold">Recommended For You</h3>
                 <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-[#ebefed] text-sm font-medium">
                     <span class="text-[#648273]">Top rated recipes</span>
                 </div>
